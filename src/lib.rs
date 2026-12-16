@@ -1,8 +1,8 @@
 use std::sync::RwLock;
 
 use egui::{
-    Align2, Color32, FontId, Response, Sense, ThemePreference, Ui, Widget, WidgetInfo, WidgetType,
-    lerp, pos2, vec2,
+    Align2, Color32, FontId, Response, Role, Sense, ThemePreference, Ui, Widget, WidgetInfo, lerp,
+    pos2, vec2,
 };
 
 static TOGGLE_STORAGE: RwLock<ThemePreference> = RwLock::new(ThemePreference::System);
@@ -44,12 +44,7 @@ pub fn theme_switcher_ui(ui: &mut Ui, dim: Dimension) -> Response {
 
     // Attach some meta-data to the response which can be used by screen readers
     response.widget_info(|| {
-        WidgetInfo::selected(
-            WidgetType::RadioButton,
-            ui.is_enabled(),
-            true,
-            "theme switcher",
-        )
+        WidgetInfo::selected(Role::RadioButton, ui.is_enabled(), true, "theme switcher")
     });
 
     let theme = TOGGLE_STORAGE
